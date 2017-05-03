@@ -1,100 +1,423 @@
-====== Template V10 ======
+# Template V10
 
--   to add
-    -   openFolder()
-    -   treewidget related, load\_dir\_tree based on pattern (Piper, DirLister)
-    -   treeToData. dataToTree (GearBox)
-    -   config read and override (Dever) ===== Template Features =====
--   **Template version indicator** <code python>tpl\_ver = 10.0</code>
--   **Mode Detection** <code python>hostMode = "": (maya, houdini, nuke, blender, desktop) qtMode = 0 : (0: PySide; 1 : PyQt, 2: PySide2, 3: PyQt5) pyMode = '' : ('2.7', '3.6') osMode = 'other' : ('win', 'mac', 'linux') </code>
--   **module preload** <code python>sys, os, glob, partial, json, cPickle, re, ctypes</code>
--   **template class** <code python>QtWidgets.QMainWindow</code>
--   **initial built-in parameter** <code python> class UniversalToolUI(super\_class): def **init**(self, parent=None, mode=0): </code>
--   **built-in attribute** <code python> self.version = "0.1" self.log = 'no version log in user class' self.help = 'no help guide in user class' self.uiList={} \# for ui obj storage self.memoData = {} \# key based variable data storage
+  * log
+    * 2017.04.10: install mel v5.0 with reload menu
+    * 2017.04.02: wiki synced
 
-self.location = sys.executable self.location = os.path.realpath(sys.modules\[self.**class**.**module**\].**file**)
+  * to add
+    * openFolder()
+    * treewidget related, load_dir_tree based on pattern (Piper, DirLister)
+    * treeToData. dataToTree (GearBox)
+    * config read and override (Dever)
 
-self.name = self.**class**.**name** self.iconPath = os.path.join(os.path.dirname(self.location),'icons',self.name+'.png') self.iconPix = QtGui.QPixmap(self.iconPath) self.icon = QtGui.QIcon(self.iconPath) self.fileType='.{0}\_EXT'.format(self.name)
+## Template Features
 
-self.qui\_core\_dict = { 'vbox': 'QVBoxLayout','hbox':'QHBoxLayout','grid':'QGridLayout', 'form':'QFormLayout', 'split': 'QSplitter', 'grp':'QGroupBox', 'tab':'QTabWidget', 'btn':'QPushButton', 'btnMsg':'QPushButton', 'label':'QLabel', 'input':'QLineEdit', 'check':'QCheckBox', 'choice':'QComboBox', 'txt': 'QTextEdit', 'list': 'QListWidget', 'tree': 'QTreeWidget', 'table': 'QTableWidget', 'space': 'QSpacerItem', 'menu' : 'QMenu', 'menubar' : 'QMenuBar', } self.qui\_user\_dict = {} </code> - **Style setting** <code python> QtWidgets.QApplication.setStyle(QtWidgets.QStyleFactory.create('Cleanlooks')) self.setStyleSheet("QLineEdit:disabled{background-color: gray;}") </code> - **Menu default** <code python> self.uiList\['help\_menu'\] : (helpHostMode\_atnNone, helpPyMode\_atnNone, helpQtMode\_atnNone, helpTemplate\_atnNone, helpGuide\_atnMsg, helpLog\_atnMsg) message : helpGuide\_msg, helpLog\_msg </code> - **Title default** <code python> self.setWindowTitle(self.name + " - v" + self.version + " - host: " + hostMode) self.setWindowIcon(self.icon) self.drag\_position=QtGui.QCursor.pos() - **Core Functions**<code python> \# short syntax UI generation def qui(self, ui\_list\_string, parent\_ui\_string='', insert\_opt='') \# setup main\_layout for UI def setupUI(self, layout='grid') \# link action, button automatically to function with same prefix def Establish\_Connections(self) \# (overideable) a empty default function for un-connected button and action def default\_action(self, ui\_name) \# default message function for un-connectied \_btnMsg button and \_atnMsg action def default\_message(self, ui\_name) </code> - **QLineEdit input check and get and set functions** <code python> def input\_text(self, input\_name, msg=None) def input\_int(self, input\_name, min=None, max=None, msg=None) input\_float(self, input\_name, min=None, max=None, msg=None) input\_choice(self, ui\_name) output\_text(self, ui\_name, text) </code> - **Data File (json, binary) and Text File read and write function** <code python> readDataFile(self,file,binary=0) \# json, pickle binary writeDataFile(self,data,file,binary=0) \# json, pickle binary readTextFile(self, file) writeTextFile(self, txt, file) </code> - **UI language translation creation, loading, exporting functions** <code python> def loadLang(self) self.memoData\['lang'\]={} self.memoData\['lang'\]\['default'\]={} self.memoData\['lang'\]\['default'\]\[ui\_name\] = 'ui\_text'
+1. **Template version indicator** 
+```pythontpl_ver = 10.0```
 
+2. **Mode Detection** 
+```python
+hostMode = "": (maya, houdini, nuke, blender, desktop)
+qtMode = 0 : (0: PySide; 1 : PyQt, 2: PySide2, 3: PyQt5)
+pyMode = '' : ('2.7', '3.6')
+osMode = 'other' : ('win', 'mac', 'linux')
+```
+
+3. **module preload** 
+```pythonsys, os, glob, partial, json, cPickle, re, ctypes```
+
+4. **template class** 
+```pythonQtWidgets.QMainWindow```
+
+5. **initial built-in parameter** 
+```python
+class UniversalToolUI(super_class): 
+    def __init__(self, parent=None, mode=0):
+```
+
+6. **built-in attribute** 
+```python
+self.version = "0.1"
+self.log = 'no version log in user class'
+self.help = 'no help guide in user class'
+self.uiList={} # for ui obj storage
+self.memoData = {} # key based variable data storage
+# file or app location
+self.location = sys.executable
+self.location = os.path.realpath(sys.modules[self.__class__.__module__].__file__)
+# app icon
+self.name = self.__class__.__name__
+self.iconPath = os.path.join(os.path.dirname(self.location),'icons',self.name+'.png')
+self.iconPix = QtGui.QPixmap(self.iconPath)
+self.icon = QtGui.QIcon(self.iconPath)
+self.fileType='.{0}_EXT'.format(self.name)
+# qui function short naming convention definition
+self.qui_core_dict = {
+    'vbox': 'QVBoxLayout','hbox':'QHBoxLayout','grid':'QGridLayout', 'form':'QFormLayout',
+    'split': 'QSplitter', 'grp':'QGroupBox', 'tab':'QTabWidget',
+    'btn':'QPushButton', 'btnMsg':'QPushButton', 'label':'QLabel', 'input':'QLineEdit', 'check':'QCheckBox', 'choice':'QComboBox',
+    'txt': 'QTextEdit',
+    'list': 'QListWidget', 'tree': 'QTreeWidget', 'table': 'QTableWidget',
+    'space': 'QSpacerItem',
+    'menu' : 'QMenu', 'menubar' : 'QMenuBar',
+}
+self.qui_user_dict = {}
+```
+
+7. **Style setting** 
+```python
+QtWidgets.QApplication.setStyle(QtWidgets.QStyleFactory.create('Cleanlooks'))
+self.setStyleSheet("QLineEdit:disabled{background-color: gray;}")
+```
+
+8. **Menu default** 
+```python
+self.uiList['help_menu'] : (helpHostMode_atnNone, helpPyMode_atnNone, helpQtMode_atnNone, helpTemplate_atnNone, helpGuide_atnMsg, helpLog_atnMsg)
+message : helpGuide_msg, helpLog_msg
+```
+
+9. **Title default** 
+```python
+self.setWindowTitle(self.name + " - v" + self.version + " - host: " + hostMode)
+self.setWindowIcon(self.icon)
+self.drag_position=QtGui.QCursor.pos()
+```
+
+10. **Core Functions**
+```python
+# short syntax UI generation
+def qui(self, ui_list_string, parent_ui_string='', insert_opt='')
+# setup main_layout for UI
+def setupUI(self, layout='grid')
+# link action, button automatically to function with same prefix
+def Establish_Connections(self)
+# (overideable) a empty default function for un-connected button and action
+def default_action(self, ui_name)
+# default message function for un-connectied _btnMsg button and _atnMsg action
+def default_message(self, ui_name)
+```
+
+11. **QLineEdit input check and get and set functions** 
+```python
+def input_text(self, input_name, msg=None)
+def input_int(self, input_name, min=None, max=None, msg=None)
+input_float(self, input_name, min=None, max=None, msg=None)
+input_choice(self, ui_name)
+output_text(self, ui_name, text)
+```
+
+12. **Data File (json, binary) and Text File read and write function** 
+```python
+readDataFile(self,file,binary=0) # json, pickle binary
+writeDataFile(self,data,file,binary=0)  # json, pickle binary
+readTextFile(self, file)
+writeTextFile(self, txt, file)
+```
+
+13. **UI language translation creation, loading, exporting functions** 
+```python
+def loadLang(self)
+    self.memoData['lang']={}
+    self.memoData['lang']['default']={}
+    self.memoData['lang']['default'][ui_name] = 'ui_text'
+ 
     self.uiList['language_menu'] : (langDefault_atnLang, )
-
+ 
     self.memoData['lang'][ langName ] = self.readFileData( filePath )
     self.uiList[langName+'_atnLang']
-
+ 
     self.uiList['langExport_atnLang']
+ 
+def setLang(self, langName)
+def exportLang(self)
+    self.writeDataFile( self.memoData['lang']['default'], file )
+```
 
-def setLang(self, langName) def exportLang(self) self.writeDataFile( self.memoData\['lang'\]\['default'\], file ) </code> - **Menu generation function** <code python> \# create top menu items, ui\_names can be \['file\_menu', 'setting\_menu'\] or 'file\_menu | setting\_menu' def quickMenu(self, ui\_names) menubar = self.menuBar() menubar.addMenu(self.uiList\[uiName\]) \# create submenu item def quickMenuAction(self, objName, title, tip, icon, menuObj) </code> - **UI generation function** <code python> \# generate layout def quickLayout(self, type, ui\_name="") \# generate UI def quickUI(self, part\_list, parentObject="", insert\_opt="") \# generate splitter holder quickSplitUI(self, name, part\_list, type) return self.uiList\[name\] \# generate tab holder def quickTabUI(self, name, tab\_list, tab\_names) return self.uiList\[name\] \# generate group holder def quickGrpUI(self, ui\_name, ui\_label, ui\_layout) return \[self.uiList\[ui\_name\], ui\_layout\] </code> - **UI property function** <code python> \# 0 = fixed; 1 &gt; min; 2 &lt; max; 3 = prefered; 4 = <expanding>; 5 = expanding&gt; Aggresive; 6=4 ignored size input def quickPolicy(self, ui\_list, w, h) </code> - **Feedback UI function** <code python> def quickInfo(self, info) self.statusBar().showMessage(info) def quickMsg(self, msg) tmpMsg = QtWidgets.QMessageBox() def quickMsgAsk(self, msg, mode=0, choice=\[\]) modeOpt = (QtWidgets.QLineEdit.Normal, QtWidgets.QLineEdit.NoEcho, QtWidgets.QLineEdit.Password, QtWidgets.QLineEdit.PasswordEchoOnEdit) txt, ok = QtWidgets.QInputDialog.getText txt, ok = QtWidgets.QInputDialog.getItem def quickFileAsk(self, type, ext=None) return file def quickFolderAsk(self) </code> - **maya UI and Qt UI conversion** <code python> def mui\_to\_qt(self, mui\_name) def qt\_to\_mui(self, qt\_obj) </code> ===== UserClassUI features =====
+14. **Menu generation function** 
+```python
+# create top menu items, ui_names can be ['file_menu', 'setting_menu'] or 'file_menu | setting_menu'
+def quickMenu(self, ui_names)
+    menubar = self.menuBar()
+    menubar.addMenu(self.uiList[uiName])
+# create submenu item
+def quickMenuAction(self, objName, title, tip, icon, menuObj)
+```
 
--   **optional more input userClass initial parameter** <code python> class UserClassUI(UniversalToolUI): def **init**(self, parent=None, mode=0): UniversalToolUI.**init**(self, parent) </code>
--   \*\*optional more qui() \_subfix definition\*\* <code python> self.qui\_user\_dict = {} \# e.g: 'edit': 'LNTextEdit', </code>
--   **UI initialize steps** <code python> self.setupStyle() if isinstance(self, QtWidgets.QMainWindow): self.setupMenu() self.setupWin() self.setupUI() self.Establish\_Connections() self.loadData() self.loadLang() </code>
--   **user menu + template menu** <code python> def setupMenu(self) self.quickMenu('file\_menu;&File | setting\_menu;&Setting | help\_menu;&Help') super(self.**class**,self).setupMenu() </code>
--   **template + user window setting** <code python> def setupWin(self) super(self.**class**,self).setupWin() self.setGeometry(500, 300, 250, 110) </code>
--   \*\* template + user UI creation\*\* <code python> \# template main\_layout super(self.**class**,self).setupUI('hbox') \# user UI self.qui('box\_btn;Box | sphere\_btn;Sphere', 'main\_layout') \# layout margin setup keep\_margin\_layout = \['main\_layout'\] \# optional UI display setting self.quickInfo('Ready') self.statusBar().hide() </code>
--   \*\* template + user UI function connection\*\* <code python> def Establish\_Connections(self) super(self.**class**,self).Establish\_Connections() \# custom ui response \# shortcut connection self.hotkey = {} </code>
--   \*\* load Data and Config function \*\* <code python> def loadData(self) self.memoData\['config'\] = {} </code>
--   \*\* user UI response function\*\* <code python> def process\_action(self) </code>
+15. **UI generation function** 
+```python
+# generate layout
+def quickLayout(self, type, ui_name="")
+# generate UI
+def quickUI(self, part_list, parentObject="", insert_opt="")
+# generate splitter holder
+quickSplitUI(self, name, part_list, type)
+    return self.uiList[name]
+# generate tab holder
+def quickTabUI(self, name, tab_list, tab_names)
+    return self.uiList[name]
+# generate group holder
+def quickGrpUI(self, ui_name, ui_label, ui_layout)
+    return [self.uiList[ui_name], ui_layout]
+```
 
-===== main Instance feature =====
+16. **UI property function** 
+```python
+# 0 = fixed; 1 > min; 2 < max; 3 = prefered; 4 = <expanding>; 5 = expanding> Aggresive; 6=4 ignored size input
+def quickPolicy(self, ui_list, w, h)
+```
 
--   single UI for both maya,nuke and desktop (win)
+17. **Feedback UI function** 
+```python
+def quickInfo(self, info)
+    self.statusBar().showMessage(info)
+def quickMsg(self, msg)
+    tmpMsg = QtWidgets.QMessageBox()
+def quickMsgAsk(self, msg, mode=0, choice=[])
+    modeOpt = (QtWidgets.QLineEdit.Normal, QtWidgets.QLineEdit.NoEcho, QtWidgets.QLineEdit.Password, QtWidgets.QLineEdit.PasswordEchoOnEdit)
+    txt, ok = QtWidgets.QInputDialog.getText
+    txt, ok = QtWidgets.QInputDialog.getItem
+def quickFileAsk(self, type, ext=None)
+    return file
+def quickFolderAsk(self)
+```
 
-====== File ======
+18. **maya UI and Qt UI conversion** 
+```python
+def mui_to_qt(self, mui_name)
+def qt_to_mui(self, qt_obj)
+```
 
-<code javascript install-v5.0_App.mel> /* name: auto maya shelf installer v5.0 - by ying feature: * Fully auto install by this file name, example "install\_Python\_File\_Name.mel" or "install\_PythonFileName.mel" \* the icon should be named as "Python\_File\_Name.png" or "PythonFileName" accordingly inside "icons" folder \* optionally with version number label on top, example: "install-v8.1\_universal\_tool\_template.mel" \* ctrl+ LMB click to pop "reload" submenu \*/ global proc Tool\_Locator (){} // a catcher empty functon for get cmd path global proc string\[\] Tool\_Location\_v2 (){ string $whatIs=`whatIs Tool_Locator`; // actual main dir path get function string $fullPath=`substring $whatIs 25 999`; string $buffer\[\]; int $numTok=`tokenize $fullPath "/" $buffer`; int *n**u**m**L**e**t**t**e**r**s* = *s**i**z**e*(fullPath); int *n**u**m**L**e**t**t**e**r**s**L**a**s**t**F**o**l**d**e**r* = *s**i**z**e*(buffer\[ $numTok - 1 \]); string $scriptLocation=`substring $fullPath 1 ($numLetters-$numLettersLastFolder)`; // script name string $install\_version\_script\_name\_mel = $buffer\[ $numTok - 1 \]; string $install\_version\_script\_name = `substring $install_version_script_name_mel 1 (size($install_version_script_name_mel)-4)`; string $bufferB\[\]; int $numTokB=`tokenize $install_version_script_name "_" $bufferB`; string $install\_version = $bufferB\[0\]; string $script\_name = `substring $install_version_script_name (size($install_version)+2) (size($install_version_script_name))`; string $bufferC\[\]; int $numTokC=`tokenize $install_version "-" $bufferC`; string $action = $bufferC\[0\]; string $version = "";  if($numTokC == 2) $version = *b**u**f**f**e**r**C*\[1\];*i**f*(*s**t**a**r**t**s**W**i**t**h*(version, "v")) $version = `substring $version 2 (size($version))`;
 
-    return {$scriptLocation,$script_name,$version,$action};
+## UserClassUI features
 
-} // - step 1: prepare shelf global string $gShelfTopLevel; string $currentShelf = `tabLayout -query -selectTab $gShelfTopLevel`; setParent $currentShelf; // - step 2: prepare path, name, icon, cmd string $tool\_info\[\] = `Tool_Location_v2`; string *i**c**o**n*=tool\_info\[0\] + "icons/" + $tool\_info\[1\] +".png"; string $cmd ="import sys;myPath='"+$tool\_info\[0\]+"';myPath in sys.path or sys.path.append(myPath);"; $cmd+="import "+$tool\_info\[1\]+";"+$tool\_info\[1\]+".main()"; string $reload\_cmd ="reload("+$tool\_info\[1\]+");"; // - step 3: create shelf btn string $curBtn = `shelfButton -c $cmd -ann $tool_info[1] -l $tool_info[1] -imageOverlayLabel $tool_info[2] -overlayLabelColor 0 0 0 -overlayLabelBackColor 0 0 0 0.0 -image $icon -image1 $icon -sourceType "python"`; string $curPop = `popupMenu -parent $curBtn -button 1 -ctl 1`; // sh, alt, ctl menuItem -p $curPop -l "Reload" -c $reload\_cmd -sourceType "python";
+1. **optional more input userClass initial parameter** 
+```python
+class UserClassUI(UniversalToolUI):
+    def __init__(self, parent=None, mode=0):
+        UniversalToolUI.__init__(self, parent)
+```
 
-print ("// "+$tool\_info\[1\]+" has been added to current shelf.");
+2. **optional more qui() _subfix definition** 
+```python
+self.qui_user_dict = {} # e.g: 'edit': 'LNTextEdit',
+```
 
-</code>
+3. **UI initialize steps** 
+```python
+self.setupStyle()
+if isinstance(self, QtWidgets.QMainWindow):
+    self.setupMenu()
+self.setupWin()
+self.setupUI()
+self.Establish_Connections()
+self.loadData()
+self.loadLang()
+```
 
-====== Example Code ======
+4. **user menu + template menu** 
+```python
+def setupMenu(self)
+    self.quickMenu('file_menu;&File | setting_menu;&Setting | help_menu;&Help')
+    super(self.__class__,self).setupMenu()
+```
 
-===== UI tricks =====
+5. **template + user window setting** 
+```python
+def setupWin(self)
+    super(self.__class__,self).setupWin()
+    self.setGeometry(500, 300, 250, 110)
+```
 
--   invisible but function button <code python> self.uiList\['secret\_btn'\] = QtWidgets.QPushButton(self) self.uiList\['secret\_btn'\].setText("") self.uiList\['secret\_btn'\].setGeometry(0, 0, 50, 20) self.uiList\['secret\_btn'\].setStyleSheet("QPushButton{background-color: rgba(0, 0, 0,0);} QPushButton:pressed{background-color: rgba(0, 0, 0,0); border: 0px;} QPushButton:hover{background-color: rgba(0, 0, 0,0); border: 0px;}") \#:hover:pressed:focus:hover:disabled </code>
+6. **template + user UI creation** 
+```python
+# template main_layout
+super(self.__class__,self).setupUI('hbox')
+# user UI
+self.qui('box_btn;Box | sphere_btn;Sphere', 'main_layout')
+# layout margin setup
+keep_margin_layout = ['main_layout']
+# optional UI display setting
+self.quickInfo('Ready')
+self.statusBar().hide()
+```
 
-===== Window tricks =====
+7. **template + user UI function connection** 
+```python
+def Establish_Connections(self)
+    super(self.__class__,self).Establish_Connections()
+    # custom ui response
+    # shortcut connection
+    self.hotkey = {}
+```
 
--   convert QMainWindow instance into QWidget to be able into embed into other widget <code python> new\_CustomMainWindowClass.setWindowFlags(QtCore.Qt.Widget) new\_CustomMainWindowClass.menuBar().hide() new\_CustomMainWindowClass.statusBar().hide() </code>
+8. **load Data and Config function** 
+```python
+def loadData(self)
+    self.memoData['config'] = {}
+```
 
--   always on top window<code python> \# While in Maya, don't set Maya as its parent if you use this flag self.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint) </code>
--   always on top with menu item <code python> if hostMode == 'desktop': self.quickMenuAction('toggleTopFlag\_atn','Toggle Always Top &T','Toggle Always Top.','', cur\_menu) self.uiList\['toggleTopFlag\_atn'\].setShortcut(QtGui.QKeySequence("Ctrl+T")) self.uiList\['toggleTopFlag\_atn'\].setCheckable(1) self.uiList\['toggleTopFlag\_atn'\].setChecked(0)
+9. **user UI response function** 
+```python
+def process_action(self)
+```
 
-def toggleTopFlag\_action(self): if self.uiList\['toggleTopFlag\_atn'\].isChecked(): self.setWindowFlags(self.windowFlags() | QtCore.Qt.WindowStaysOnTopHint) self.show() else: self.setWindowFlags(self.windowFlags() & ~QtCore.Qt.WindowStaysOnTopHint) self.show() </code> \* hide window border frame<code python> \# While in Maya, use QDialog instead, as QMainWindow with this flag will make window disappear self.setWindowFlags(QtCore.Qt.FramelessWindowHint) </code> \* combine above 2, best solution for frameless dialog inside Maya <code python> \# while in Maya, don't set Maya as its parent if you use this flag self.setWindowFlags(QtCore.Qt.FramelessWindowHint | QtCore.Qt.WindowStaysOnTopHint) </code> \* transparent and non-regular shape window <code python> \# note: use alpha png as irregular shape window \# note: use black color as background color, as it creates better look than white for semi-transparent edge, like pre-mutiply self.setAttribute(QtCore.Qt.WA\_TranslucentBackground) self.setStyleSheet("background-color: rgba(0, 0, 0,0);") </code> ===== Window Interaction Functions =====
+## main Instance feature
 
--   window right click menu <code python> def contextMenuEvent(self, event): menu = QtWidgets.QMenu(self) quitAction = menu.addAction("Quit") action = menu.exec\_(self.mapToGlobal(event.pos())) if action == quitAction: self.close() </code>
--   window drag and move <code python> self.drag\_position=QtGui.QCursor.pos() \# need init it first after creation
+1. **single UI for both maya,nuke and desktop (win)**
 
-def mouseMoveEvent(self, event): if (event.buttons() == QtCore.Qt.LeftButton): self.move(event.globalPos().x() - self.drag\_position.x(), event.globalPos().y() - self.drag\_position.y()) event.accept() def mousePressEvent(self, event): if (event.button() == QtCore.Qt.LeftButton): self.drag\_position = event.globalPos() - self.pos() event.accept() </code>
+# Example Code
 
-===== UI Response functions =====
+## UI tricks
 
--   Maya \_input\_set\_btn auto-response with set selection into input <code python> \# maya related custom default button input function def default\_action(self, ui\_name): if ui\_name.endswith('\_input\_set\_btn'): input\_ui = ui\_name.replace('\_input\_set\_btn', '\_input') selected = cmds.ls(sl=1) if len(selected)&gt;0 and input\_ui in self.uiList.keys(): self.uiList\[input\_ui\].setText(selected\[0\]) else: print("No action defined for this button: "+ui\_name)
-    </code>
+* invisible but function button 
+```python
+self.uiList['secret_btn'] = QtWidgets.QPushButton(self) 
+self.uiList['secret_btn'].setText("")
+self.uiList['secret_btn'].setGeometry(0, 0, 50, 20)
+self.uiList['secret_btn'].setStyleSheet("QPushButton{background-color: rgba(0, 0, 0,0);} QPushButton:pressed{background-color: rgba(0, 0, 0,0); border: 0px;} QPushButton:hover{background-color: rgba(0, 0, 0,0); border: 0px;}")
+#:hover:pressed:focus:hover:disabled
+```
+## Window tricks
 
-===== UI Data validation =====
+* convert QMainWindow instance into QWidget to be able into embed into other widget 
+```python
+new_CustomMainWindowClass.setWindowFlags(QtCore.Qt.Widget)
+new_CustomMainWindowClass.menuBar().hide()
+new_CustomMainWindowClass.statusBar().hide()
+```
+* always on top window
+```python
+# While in Maya, don't set Maya as its parent if you use this flag
+self.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint) 
+```
+* always on top with menu item 
+```python
+if hostMode == 'desktop':
+    self.quickMenuAction('toggleTopFlag_atn','Toggle Always Top &T','Toggle Always Top.','', cur_menu)
+    self.uiList['toggleTopFlag_atn'].setShortcut(QtGui.QKeySequence("Ctrl+T"))
+    self.uiList['toggleTopFlag_atn'].setCheckable(1)
+    self.uiList['toggleTopFlag_atn'].setChecked(0)
+ 
+def toggleTopFlag_action(self):
+    if self.uiList['toggleTopFlag_atn'].isChecked():
+        self.setWindowFlags(self.windowFlags() | QtCore.Qt.WindowStaysOnTopHint)
+        self.show()
+    else:
+        self.setWindowFlags(self.windowFlags() & ~QtCore.Qt.WindowStaysOnTopHint)
+        self.show()
+```
+* hide window border frame
+```python
+# While in Maya, use QDialog instead, as QMainWindow with this flag will make window disappear
+self.setWindowFlags(QtCore.Qt.FramelessWindowHint)
+```
+* combine above 2, best solution for frameless dialog inside Maya 
+```python
+# while in Maya, don't set Maya as its parent if you use this flag
+self.setWindowFlags(QtCore.Qt.FramelessWindowHint | QtCore.Qt.WindowStaysOnTopHint)
+```
+* transparent and non-regular shape window 
+```python
+# note: use alpha png as irregular shape window
+# note: use black color as background color, as it creates better look than white for semi-transparent edge, like pre-mutiply
+self.setAttribute(QtCore.Qt.WA_TranslucentBackground)
+self.setStyleSheet("background-color: rgba(0, 0, 0,0);")
+```
+## Window Interaction Functions
+* window right click menu 
+```python
+def contextMenuEvent(self, event):
+    menu = QtWidgets.QMenu(self)
+    quitAction = menu.addAction("Quit")
+    action = menu.exec_(self.mapToGlobal(event.pos()))
+    if action == quitAction:
+        self.close()
+```
+* window drag and move
+```python
+self.drag_position=QtGui.QCursor.pos() # need init it first after creation
+ 
+def mouseMoveEvent(self, event):
+    if (event.buttons() == QtCore.Qt.LeftButton):
+        self.move(event.globalPos().x() - self.drag_position.x(),
+            event.globalPos().y() - self.drag_position.y())
+    event.accept()
+def mousePressEvent(self, event):
+    if (event.button() == QtCore.Qt.LeftButton):
+        self.drag_position = event.globalPos() - self.pos()
+    event.accept()
+```
+## UI Response functions
 
--   Maya related data validation <code python> def valid\_input\_newObj(self, input\_name, name\_format, msg=None): name = self.valid\_input\_str(input\_name, msg=msg) if name == None: return None elif cmds.objExists(name\_format.format(name)): print("{0} object already exists in the scene".format(name\_format.format(name))) return None return name def valid\_input\_obj(self, input\_name, msg=None): obj = str(self.uiList\[input\_name\].text()) if not cmds.objExists(obj): print("Please define the existing object. {0}".format(msg)) return None return obj </code>
+* Maya _input_set_btn auto-response with set selection into input
+```python
+# maya related custom default button input function
+def default_action(self, ui_name):
+    if ui_name.endswith('_input_set_btn'):
+        input_ui = ui_name.replace('_input_set_btn', '_input')
+        selected = cmds.ls(sl=1)
+        if len(selected)>0 and input_ui in self.uiList.keys():
+            self.uiList[input_ui].setText(selected[0])
+    else:
+        print("No action defined for this button: "+ui_name)
+```
 
-===== UI file import export =====
+## UI Data validation
+* Maya related data validation
+```python
+def valid_input_newObj(self, input_name, name_format, msg=None):
+    name = self.valid_input_str(input_name, msg=msg)
+    if name == None:
+        return None
+    elif cmds.objExists(name_format.format(name)):
+        print("{0} object already exists in the scene".format(name_format.format(name)))
+        return None
+    return name
+def valid_input_obj(self, input_name, msg=None):
+    obj = str(self.uiList[input_name].text())
+    if not cmds.objExists(obj):
+        print("Please define the existing object. {0}".format(msg))
+        return None
+    return obj
+```
 
-<code python> self.qui('filePath\_input | fileLoad\_btn;Load | fileExport\_btn;Export', 'fileBtn\_layout;hbox')
-
-def fileExport\_action(self): filePath\_input = self.uiList\['filePath\_input'\] file = unicode(filePath\_input.text()) if file == "": file= self.quickFileAsk('export') if file == "": return \# update ui filePath\_input.setText(file) \# export process ui\_data = 'Your Data here' \# file process if file.endswith('.dat'): self.writeFileData(ui\_data, file, binary=1) else: self.writeFileData(ui\_data, file) self.quickInfo("File: '"+file+"' creation finished.")
-
-def fileLoad\_action(self): filePath\_input = self.uiList\['filePath\_input'\] file=unicode(filePath\_input.text()) if file == "": file= self.quickFileAsk('import') if file == "": return \# update ui filePath\_input.setText(file) \# import process ui\_data = "" if file.endswith('.dat'): ui\_data = self.readFileData(file, binary=1) else: ui\_data = self.readFileData(file) \# your data process here self.quickInfo("File: '"+file+"' loading finished.")
-
-</code>
-
-====== log ======
-
--   2017.04.2
-    -   wiki synced
--   2017.04.10
-    -   install mel v5.0 with reload menu
+## UI file import export
+```python
+self.qui('filePath_input | fileLoad_btn;Load | fileExport_btn;Export', 'fileBtn_layout;hbox')
+ 
+def fileExport_action(self):
+    filePath_input = self.uiList['filePath_input']
+    file = unicode(filePath_input.text())
+    if file == "":
+        file= self.quickFileAsk('export')
+    if file == "":
+        return
+    # update ui
+    filePath_input.setText(file)
+    # export process
+    ui_data = 'Your Data here'
+    # file process
+    if file.endswith('.dat'):
+        self.writeFileData(ui_data, file, binary=1)
+    else:
+        self.writeFileData(ui_data, file)
+    self.quickInfo("File: '"+file+"' creation finished.")
+ 
+def fileLoad_action(self):
+    filePath_input = self.uiList['filePath_input']
+    file=unicode(filePath_input.text())
+    if file == "":
+        file= self.quickFileAsk('import')
+    if file == "":
+        return
+    # update ui
+    filePath_input.setText(file)
+    # import process
+    ui_data = ""
+    if file.endswith('.dat'):
+        ui_data = self.readFileData(file, binary=1)
+    else:
+        ui_data = self.readFileData(file)
+    # your data process here
+    self.quickInfo("File: '"+file+"' loading finished.")
+```
