@@ -13,7 +13,9 @@
 ## Template Features
 
 1. **Template version indicator** 
-```pythontpl_ver = 10.0```
+```python
+tpl_ver = 10.0
+```
 
 2. **Mode Detection** 
 ```python
@@ -24,10 +26,14 @@ osMode = 'other' : ('win', 'mac', 'linux')
 ```
 
 3. **module preload** 
-```pythonsys, os, glob, partial, json, cPickle, re, ctypes```
+```python
+sys, os, glob, partial, json, cPickle, re, ctypes
+```
 
 4. **template class** 
-```pythonQtWidgets.QMainWindow```
+```python
+QtWidgets.QMainWindow
+```
 
 5. **initial built-in parameter** 
 ```python
