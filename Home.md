@@ -26,7 +26,7 @@ osMode = 'other' : ('win', 'mac', 'linux')
 
 3. **module preload** 
 ```python
-sys, os, glob, partial, json, cPickle, re, ctypes
+sys, os, glob, partial, json, cPickle, re, ctypes, subprocess
 ```
 
 4. **template class** 
