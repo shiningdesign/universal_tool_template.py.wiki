@@ -5,7 +5,6 @@
     * 2017.04.02: wiki synced
 
   * to add
-    * openFolder()
     * treewidget related, load_dir_tree based on pattern (Piper, DirLister)
     * treeToData. dataToTree (GearBox)
     * config read and override (Dever)
@@ -185,6 +184,7 @@ def quickMsgAsk(self, msg, mode=0, choice=[])
 def quickFileAsk(self, type, ext=None)
     return file
 def quickFolderAsk(self)
+def openFolder(self, folderPath)
 ```
 
 18. **maya UI and Qt UI conversion** 
