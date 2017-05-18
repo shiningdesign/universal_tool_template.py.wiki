@@ -256,10 +256,14 @@ def Establish_Connections(self)
     self.hotkey = {}
 ```
 
-8. **load Data and Config function** 
+8. **load and export Config and Data function** 
 ```python
 def loadData(self)
     self.memoData['config'] = {}
+def closeEvent(self, event)
+def dict_merge(self, default_dict, extra_dict, addKey=0)
+def exportConfig_action(self)
+def importConfig_action(self)
 ```
 
 9. **user UI response function** 
