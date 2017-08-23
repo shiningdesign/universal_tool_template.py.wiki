@@ -4,6 +4,14 @@
 
 By automate the window, menu, connection, UI element management into a template, developer can focus on writing UI structure and function code. Hiding those cross-application, cross-platform things behind the template.
 
+# Advantage of the Template
+
+The main advantage is the standardization enforced automatically enforced in the whole development process, from naming convention to code structure to the way to write codes.
+
+Thus, it enable people in the team use the same way to write code, and allow other people easily pickup someone's project.
+
+Also, it allow to train new people into development.
+
 # The Future of the Template
 
 The idea of automation in tool development never stop here, eventually, in future, the UI structure text format syntax will auto-handling cross-framework things as well, enable you use the same UI creation code to seamlessly using another python UI library, like Kivy, wxPython, by auto loading the corresponding quickUI() function after detection.
@@ -14,7 +22,7 @@ The cross-application, cross-platform, cross-framework are not the end as well, 
 
 However, as each language is designed to handle different task, so most likely you won't likely re-use those UI code or function code.
 
-The main idea is the quick UI and Function creation process and anything else automated in-between powered by good enforced naming convention integrated.
+The main idea is the quick UI and Function creation process and anything else automated in-between powered by good enforced naming convention integrated. Therefore, people can quickly adapt to another difference language development workflow, like html5, php.
 
 ## log
   * refer to the readme
