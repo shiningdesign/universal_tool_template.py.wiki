@@ -1,13 +1,7 @@
 # Template V10
 
   * log
-    * 2017.04.10: install mel v5.0 with reload menu
-    * 2017.04.02: wiki synced
-
-  * to add
-    * treewidget related, load_dir_tree based on pattern (Piper, DirLister)
-    * treeToData. dataToTree (GearBox)
-    * config read and override (Dever)
+    * refer to the readme
 
 ## Template Features
 
