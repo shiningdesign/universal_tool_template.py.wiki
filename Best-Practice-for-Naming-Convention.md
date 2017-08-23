@@ -10,17 +10,17 @@ UI name in `self.uiList` dictionary are in this format `categoryName_functionNam
 
 # Function name
 
-Function can be categorized by user involvement
+**Function can be categorized by user involvement**
   * direct and indirect user UI responding function, 
     * direct: QAction, QPushButton, hotkey,
     * indirect: itemClicked, itemDoubleClicked, textChanged, activated
   * non-access process function called by function only, like customContextMenuRequested
 
-Function also can be categorized by automated connection capability
+**Function also can be categorized by automated connection capability**
   * function ends with '_action' can be automatically clicked by QAction or QButton ending with 'atn' and 'btn'
   * function ends with a suffix like '_call', '_process'
   * function has no ending pattern and not supposed to be call by a user UI side, like `self.qui()`, `self.quickMsgAsk()`
 
-Function also can be categorized by the access level in tool
+**Function also can be categorized by the access level in tool**
   * template core level function are normally named as this format: `categoryAction()`, like 'exportLang()'
   * user class level function are normally named as this format: `categoryName_index_actionName_subPattern()`
