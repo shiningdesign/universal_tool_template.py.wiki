@@ -40,7 +40,7 @@ UI name in `self.uiList` dictionary are in this format `categoryName_functionNam
 # window instance creation
 #############################################
 ```
-  * function level group separation, 40 = #+=*39, #-*30
+  * function level group separation, 40 = #+=*39, 31 = #-*30
 ```python
 #=======================================
 # file process functions
