@@ -24,3 +24,11 @@ UI name in `self.uiList` dictionary are in this format `categoryName_functionNam
 **Function also can be categorized by the access level in tool**
   * template core level function are normally named as this format: `categoryAction()`, like 'exportLang()'
   * user class level function are normally named as this format: `categoryName_index_actionName_subPattern()`
+
+# Comment Style
+
+  * core level section separation, #*45 ```python
+#############################################
+# window instance creation
+#############################################
+```
