@@ -27,8 +27,7 @@ UI name in `self.uiList` dictionary are in this format `categoryName_functionNam
 
 # Comment Style
 
-  * core level section separation, #*45 ```python
-#############################################
-# window instance creation
-#############################################
-```
+  * core level section separation, #*45 
+`#############################################`
+`# window instance creation`
+`#############################################`
