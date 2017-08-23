@@ -64,3 +64,12 @@ UI name in `self.uiList` dictionary are in this format `categoryName_functionNam
 # 2. people part
 # 3. finish
 ```
+
+  * UI code separation
+```python
+# level 1: main tab
+# level 2: main tab -> tab grps
+# level 3: main tab -> tab grps -> elements: user tab
+# level 3: main tab -> tab grps -> elements: machine tab
+# level 3: main tab -> tab grps -> elements: disk tab
+```
