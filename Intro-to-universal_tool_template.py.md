@@ -1,7 +1,23 @@
-# Template V10
+# Concept and Ideas behind the Template
 
-  * log
-    * refer to the readme
+"universal_tool_template.py" is created to ease the repetition steps during tool develop, as lot of tools share the major structure in codes, and only UI and Functions are different.
+
+By automate the window, menu, connection, UI element management into a template, developer can focus on writing UI structure and function code. Hiding those cross-application, cross-platform things behind the template.
+
+# The Future of the Template
+
+The idea of automation in tool development never stop here, eventually, in future, the UI structure text format syntax will auto-handling cross-framework things as well, enable you use the same UI creation code to seamlessly using another python UI library, like Kivy, wxPython, by auto loading the corresponding quickUI() function after detection.
+
+# The Extension of the Template
+
+The cross-application, cross-platform, cross-framework are not the end as well, the concept will eventually go cross-language, which enables you to automatically convert your UI code into another language, or load as a UI description file, like xamarin xaml, Qt qml.
+
+However, as each language is designed to handle different task, so most likely you won't likely re-use those UI code or function code.
+
+The main idea is the quick UI and Function creation process and anything else automated in-between powered by good enforced naming convention integrated.
+
+## log
+  * refer to the readme
 
 ## Template Features
 
