@@ -27,7 +27,40 @@ UI name in `self.uiList` dictionary are in this format `categoryName_functionNam
 
 # Comment Style
 
+  * enclosure of package #*40
+```python
+########################################
+# ----  CORE TEMPLATE FUNCTIONS ----   #
+#     note: dont touch code below      #
+########################################
+```
   * core level section separation, #*45 
-`#############################################`
-`# window instance creation`
-`#############################################`
+```python
+#############################################
+# window instance creation
+#############################################
+```
+  * function level group separation, 40 = #+=*39
+```python
+#=======================================
+# file process functions
+#=======================================
+```
+  * function level step separation
+```python
+# ---- file pre-process function ----
+```
+  * code level block separation
+```python
+# ---- data check
+# -- name validation
+# - string type: conversion
+# ---- data package
+# ---- data output
+
+# 1. machine part
+# 1.1 machine creation
+# 1.2 machine package
+# 2. people part
+# 3. finish
+```
