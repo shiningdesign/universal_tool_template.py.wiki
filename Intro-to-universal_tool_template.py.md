@@ -6,7 +6,7 @@ By automate the window, menu, connection, UI element management into a template,
 
 # Advantage of the Template
 
-The main advantage is the standardization enforced automatically enforced in the whole development process, from naming convention to code structure to the way to write codes.
+The main advantage is the standardization enforced automatically enforced in the whole development process, from naming convention to code structure to the way to write codes, just like Python language itself.
 
 Thus, it enable people in the team use the same way to write code, and allow other people easily pickup someone's project.
 
