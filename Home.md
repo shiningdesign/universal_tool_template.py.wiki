@@ -503,7 +503,7 @@ def fileLoad_action(self):
 
 ## QTreeWidget Interaction
 
-# Search Tree and Filter Clear (Example)
+### Search Tree and Filter Clear (Example)
 ```python
 def Establish_Connections(self):
     # ....
@@ -551,7 +551,7 @@ def tree_search_clear_action(self):
     self.uiList[cur_tree_name+'_search_input'].setText('')
 ```
 
-# Per Tree Right-Click Menu (Example)
+### Per Tree Right-Click Menu (Example)
 ```python
 def setupUI(self):
     # ....
