@@ -522,9 +522,8 @@ def tree_update_action(self):
     # cache tree data for search
     if 'cache' not in self.memoData:
         self.memoData['cache'] = {}
-    if cur_tree_name not in self.memoData['cache']:
-        self.memoData['cache'][cur_tree_name] = self.TreeToData(cur_tree, cur_tree.invisibleRootItem())
-        print('col count: {0}'.format(cur_tree.columnCount()))
+    self.memoData['cache'][cur_tree_name] = self.TreeToData(cur_tree, cur_tree.invisibleRootItem())
+    print('col count: {0}'.format(cur_tree.columnCount()))
                 
 def tree_search_action(self):
     cur_tree_name = 'node_tree'
