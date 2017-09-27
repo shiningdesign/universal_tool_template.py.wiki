@@ -262,6 +262,18 @@ def mui_to_qt(self, mui_name)
 def qt_to_mui(self, qt_obj)
 ```
 
+19. **TreeWidget Process Functions** 
+```python
+def path_pattern_to_task(self, path_pattern)
+def getPathChild(self, scanPath, pattern='', isfile=0)
+def DirToData(self, scanPath, task_config, pattern_config, currentTag='')
+def DirToTree(self, cur_tree, parentNode, scanPath, task_config, pattern_config)
+def TreeToData(self, tree, cur_node)
+def DataToTree(self, tree, cur_node, data, filter='')
+def DataChildCheck(self, DataChild, pattern)
+def TreeExport(self, tree_name, file)
+def TreeImport(self, tree_name, file)
+```
 
 ## UserClassUI features
 
