@@ -500,3 +500,84 @@ def fileLoad_action(self):
     # your data process here
     self.quickInfo("File: '"+file+"' loading finished.")
 ```
+
+## QTreeWidget Interaction
+
+# Search Tree and Filter Clear (Example)
+```python
+def Establish_Connections(self):
+    # ....
+    self.uiList['node_tree_search_input'].textChanged.connect(self.tree_search_action)
+    # ....
+    self.hotkey = {}
+    self.hotkey['tree_search_clear'] = QtWidgets.QShortcut(QtGui.QKeySequence( "Ctrl+D"), self)
+    self.hotkey['tree_search_clear'].activated.connect(self.tree_search_clear_action)
+    # ....
+def tree_update_action(self):
+    cur_tree_name = 'node_tree'
+    cur_tree = self.uiList[cur_tree_name]
+    # updating data in tree
+    # .....
+    # end of updating
+    # cache tree data for search
+    if 'cache' not in self.memoData:
+        self.memoData['cache'] = {}
+    if cur_tree_name not in self.memoData['cache']:
+        self.memoData['cache'][cur_tree_name] = self.TreeToData(cur_tree, cur_tree.invisibleRootItem())
+        print('col count: {0}'.format(cur_tree.columnCount()))
+                
+def tree_search_action(self):
+    cur_tree_name = 'node_tree'
+    cur_tree = self.uiList[cur_tree_name]
+    word = unicode(self.uiList[cur_tree_name+'_search_input'].text())
+    # make sure cache is done before search
+    if 'cache' not in self.memoData:
+        self.memoData['cache'] = {}
+    if cur_tree_name not in self.memoData['cache']:
+        self.memoData['cache'][cur_tree_name] = self.TreeToData(cur_tree, cur_tree.invisibleRootItem())
+        print('col count: {0}'.format(cur_tree.columnCount()))
+    # filter and show
+    # -- reset back to cache
+    parentNode = cur_tree.invisibleRootItem()
+    if word != '':
+        cur_tree.clear()
+        self.DataToTree(cur_tree, parentNode, self.memoData['cache'][cur_tree_name], filter=word)
+    else:
+        cur_tree.clear()
+        self.DataToTree(cur_tree, parentNode, self.memoData['cache'][cur_tree_name])
+
+def tree_search_clear_action(self):
+    cur_tree_name = 'node_tree'
+    self.uiList[cur_tree_name+'_search_input'].setText('')
+```
+
+# Per Tree Right-Click Menu (Example)
+```python
+def setupUI(self):
+    # ....
+    cur_tree_name = 'dev_tree'
+    cur_tree = self.uiList[cur_tree_name]
+    cur_tree.setContextMenuPolicy(QtCore.Qt.CustomContextMenu)
+    
+    self.uiList[cur_tree_name+'_menu'] = QtWidgets.QMenu()
+    cur_menu = self.uiList[cur_tree_name+'_menu']
+    self.uiList['dev_tree_openSync_atn'] = QtWidgets.QAction('Open Sync Folder', self)
+    cur_menu.addAction(self.uiList['dev_tree_openSync_atn'])
+    self.uiList['dev_tree_createFolder_atn'] = QtWidgets.QAction('Create Folder', self)
+    cur_menu.addAction(self.uiList['dev_tree_createFolder_atn'])
+    # ....
+
+def Establish_Connections(self):
+    # ....
+    self.uiList['dev_tree'].customContextMenuRequested.connect(self.dev_tree_menu_call)
+    # ....
+
+def dev_tree_menu_call(self, point):
+    self.uiList['dev_tree_menu'].exec_(self.uiList['dev_tree'].mapToGlobal(point))
+
+# menu action definitions
+def dev_tree_openSync_action(self):
+    pass
+def dev_tree_createFolder_action(self):
+    pass
+```
