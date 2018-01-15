@@ -2,11 +2,13 @@
 # Example Code
 
 ## Hotkey Listing in self.hotkey
+```python
 def hotkey_action(self):
     txt_list = []
     for each_key in self.hotkey.keys():
         txt_list.append(each_key+' : '+unicode(self.hotkey[each_key].key().toString()))
     self.quickMsg('\n'.join(txt_list))
+```
 
 ## UI tricks
 
