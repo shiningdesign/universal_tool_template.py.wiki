@@ -10,7 +10,7 @@ def hotkey_action(self):
     self.quickMsg('\n'.join(txt_list))
 ```
 
-## UI tricks
+## UI design tricks
 
 * invisible but function button 
 ```python
@@ -20,6 +20,33 @@ self.uiList['secret_btn'].setGeometry(0, 0, 50, 20)
 self.uiList['secret_btn'].setStyleSheet("QPushButton{background-color: rgba(0, 0, 0,0);} QPushButton:pressed{background-color: rgba(0, 0, 0,0); border: 0px;} QPushButton:hover{background-color: rgba(0, 0, 0,0); border: 0px;}")
 #:hover:pressed:focus:hover:disabled
 ```
+
+## UI interaction tricks
+
+* drag and drop and event on widget
+```python
+# add drag and drop event for a QLineEdit, so it accept file path to set its text
+self.uiList['proj_filePath_input'].installEventFilter(self) # let main windows handle its event
+ 
+# the main window event filter function
+def eventFilter(self, object, event):
+    if event.type() == QtCore.QEvent.DragEnter:
+        data = event.mimeData()
+        urls = data.urls()
+        if object is self.uiList['proj_filePath_input'] and (urls and urls[0].scheme() == 'file'):
+            event.acceptProposedAction()
+        return 1
+    elif event.type() == QtCore.QEvent.Drop:
+        data = event.mimeData()
+        urls = data.urls()
+        if object is self.uiList['proj_filePath_input'] and (urls and urls[0].scheme() == 'file'):
+            filePath = unicode(urls[0].path())[1:]
+            print(filePath)
+            self.uiList['proj_filePath_input'].setText(filePath)
+        return 1
+    return 0
+```
+
 ## Window tricks
 
 * convert QMainWindow instance into QWidget to be able into embed into other widget 
