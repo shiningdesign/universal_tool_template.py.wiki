@@ -42,7 +42,7 @@ def eventFilter(self, object, event):
         if object is self.uiList['proj_filePath_input'] and (urls and urls[0].scheme() == 'file'):
             filePath = unicode(urls[0].path())[1:]
             print(filePath)
-            self.uiList['proj_filePath_input'].setText(filePath)
+            object.setText(filePath)
         return 1
     return 0
 ```
