@@ -191,6 +191,19 @@ def fileLoad_action(self):
     # your data process here
     self.quickInfo("File: '"+file+"' loading finished.")
 ```
+## QTabWidget Interaction
+
+### shortcut for tab switch
+```python
+def Establish_Connections(self):
+    self.hotkey = {}
+    for i in range( self.uiList['main_tab'].count() ):
+        self.hotkey['tab_{}'.format(i)] = QtWidgets.QShortcut(QtGui.QKeySequence( "Ctrl+{}".format(i+1) ), self)
+        self.hotkey['tab_{}'.format(i)].activated.connect(partial(self.showTab, i))
+        
+def showTab(self, index):
+    self.uiList['main_tab'].setCurrentIndex(index)
+```
 
 ## QTreeWidget Interaction
 
