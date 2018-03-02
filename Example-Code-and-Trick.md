@@ -208,7 +208,14 @@ def showTab(self, index):
 ## QTreeWidget Interaction
 
 ### Search Tree and Filter Clear (Example)
+
 ```python
+# new template built-in function filter_tree() since template v010
+self.uiList['result_tree_search_input'].textChanged.connect(partial(self.filter_tree, 'result_tree'))
+```
+
+```python
+# old breakdown method, use above new method
 def Establish_Connections(self):
     # ....
     self.uiList['node_tree_search_input'].textChanged.connect(self.tree_search_action)
