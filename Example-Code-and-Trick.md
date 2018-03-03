@@ -212,6 +212,11 @@ def showTab(self, index):
 ```python
 # new template built-in function filter_tree() since template v010
 self.uiList['result_tree_search_input'].textChanged.connect(partial(self.filter_tree, 'result_tree'))
+
+def any_tree_update_function(self):
+    # whatever you do
+    # after update
+    self.cache_tree('result_tree', force=1)
 ```
 
 ```python
