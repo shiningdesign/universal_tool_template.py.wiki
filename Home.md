@@ -276,6 +276,10 @@ def TreeImport(self, tree_name, file)
 ```
 
 ## UserClassUI features
+0. **Import Other Qt module example**
+```python
+QtNetwork = getattr(__import__(qtModeList[qtMode], fromlist=['QtNetwork']), 'QtNetwork')
+```
 
 1. **optional more input userClass initial parameter** 
 ```python
