@@ -137,7 +137,7 @@ def default_message(self, ui_name)
 | | | 
 | **QSplitter** | `self.qui('user_layout \| info_layout', 'my_split;h')` <br> `self.qui('user_grp \| info_tab', 'my_split;h')` |
 |  | put user UI and info UI side by side in split, <br> child can be either a layout or widget | 
-| **QGroupBox** | `self.qui('user2_btn;User2 \| info2_btn;Info2', 'my_grp;vbox,Personal Data')` | 
+| **QGroupBox** | `self.qui('user2_btn;User2 \| info2_btn;Info2', 'my_grp;vbox;Personal Data')` | 
 |  | put user UI and info UI inside "my_grp" group box and with internal vbox layout and title as "Personal Data" <br> Note:**no ,() in title** | 
 | **QWidget** | `self.qui('user_label;Name \| user_input', 'user_widget;vbox')` |  
 |  | like Groupbox widget, but without a title, useful for hide show a set of UIs | 
@@ -152,6 +152,8 @@ def default_message(self, ui_name)
 |  | a label with text "Please select all objects"  | 
 | **QLineEdit** | `self.qui('user_input;Your Email')` |  
 |  | a line input with default text "Your Email" | 
+| **QSpinBox** | `self.qui('user_spin')` |  
+|  | a integer input | 
 | **QCheckBox** | `self.qui('testOnly_check;Run as Test Only')` | 
 |  | create a check box with title "Run as Test Only"  | 
 | **QComboBox** | `self.qui('objectType_choice;(Box,Sphere,Ring)')` |
